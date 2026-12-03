@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">SakuraIO</title>
+  <desc id="desc">Adaptive I/O scheduling for Linux 5.4 and 6.12. A dark blue banner with pink cherry blossoms and flowing request lanes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101b30"/>
+      <stop offset="1" stop-color="#1c1430"/>
+    </linearGradient>
+    <linearGradient id="lane" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8aa9d4" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#dba8c2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f9b4d0" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c85a94" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#c85a94" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flower">
+      <g fill="#f3abc9">
+        <ellipse cy="-12" rx="8" ry="12"/>
+        <ellipse cy="-12" rx="8" ry="12" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="12" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="8" ry="12" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="12" transform="rotate(288)"/>
+      </g>
+      <circle r="4" fill="#fff0db"/>
+    </g>
+  </defs>
+  <rect width="1280" height="360" rx="22" fill="url(#bg)"/>
+  <ellipse cx="1040" cy="135" rx="340" ry="280" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#lane)" stroke-width="1.5">
+    <path d="M650 210h125c55 0 55-115 110-115h395"/>
+    <path d="M650 225h155c55 0 55-80 110-80h365"/>
+    <path d="M650 240h185c55 0 55-45 110-45h335"/>
+    <path d="M650 255h215c55 0 55-10 110-10h305"/>
+    <path d="M650 270h245c55 0 55 25 110 25h275"/>
+  </g>
+  <g fill="#f4b8d3">
+    <circle cx="939" cy="95" r="4"/>
+    <circle cx="1000" cy="145" r="4"/>
+    <circle cx="1068" cy="195" r="4"/>
+    <circle cx="1128" cy="245" r="4"/>
+    <circle cx="1188" cy="295" r="4"/>
+  </g>
+  <path d="M1270 25c-66 55-93 35-139 81s-85 44-119 88m125-87c0-26-19-49-38-64m96 24c-5 28 4 48 24 68" fill="none" stroke="#76536d" stroke-width="4" stroke-linecap="round"/>
+  <use href="#flower" x="1179" y="64" transform="rotate(12 1179 64)"/>
+  <use href="#flower" x="1130" y="105" transform="rotate(-16 1130 105)"/>
+  <use href="#flower" x="1099" y="45" transform="rotate(24 1099 45)"/>
+  <use href="#flower" x="1219" y="134" transform="rotate(20 1219 134)"/>
+  <use href="#flower" x="1043" y="164" transform="rotate(-12 1043 164)"/>
+  <g fill="#f3abc9" opacity="0.65">
+    <ellipse cx="953" cy="65" rx="4" ry="8" transform="rotate(38 953 65)"/>
+    <ellipse cx="1001" cy="274" rx="4" ry="8" transform="rotate(-28 1001 274)"/>
+    <ellipse cx="1237" cy="226" rx="4" ry="8" transform="rotate(45 1237 226)"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="68" y="69" fill="#aeb9ce" font-size="13" letter-spacing="4">MADARA273 / LINUX BLOCK LAYER</text>
+    <text x="64" y="161" fill="#fff5fb" font-size="80" font-weight="700" letter-spacing="-3">Sakura<tspan fill="#f3abc9">IO</tspan></text>
+    <text x="69" y="206" fill="#d3d9e6" font-size="21">Adaptive scheduling. Thoughtful I/O.</text>
+    <rect x="68" y="247" width="180" height="35" rx="17.5" fill="#28324a" stroke="#414c65"/>
+    <text x="158" y="270" text-anchor="middle" fill="#edf2ff" font-size="13">LINUX 5.4 + 6.12</text>
+    <rect x="262" y="247" width="100" height="35" rx="17.5" fill="#35263d" stroke="#6b4661"/>
+    <text x="312" y="270" text-anchor="middle" fill="#f6c3db" font-size="13">BLK-MQ</text>
+    <rect x="376" y="247" width="139" height="35" rx="17.5" fill="#28324a" stroke="#414c65"/>
+    <text x="445.5" y="270" text-anchor="middle" fill="#edf2ff" font-size="13">GPL-2.0-ONLY</text>
+    <text x="69" y="326" fill="#8e9bb5" font-size="12" letter-spacing="1.5">READ LATENCY · DEADLINE AGING · ADAPTIVE WRITE ADMISSION</text>
+  </g>
+</svg>
