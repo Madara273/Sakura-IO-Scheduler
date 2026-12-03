@@ -1,0 +1,58 @@
+Subject: [PATCH] block: integrate SakuraIO with Linux 6.6 (OMOBEP)
+
+Copy block/sakura from this repository into the kernel tree first.
+Preserve existing scheduler eligibility checks and the zoned-device fallback.
+
+diff --git a/block/Makefile b/block/Makefile
+--- a/block/Makefile
++++ b/block/Makefile
+@@ -23,6 +23,7 @@
+ obj-$(CONFIG_BLK_CGROUP_IOCOST)	+= blk-iocost.o
+ obj-$(CONFIG_MQ_IOSCHED_DEADLINE)	+= mq-deadline.o
+ obj-$(CONFIG_MQ_IOSCHED_KYBER)	+= kyber-iosched.o
++obj-$(CONFIG_MQ_IOSCHED_SAKURA)	+= sakura/
+ bfq-y				:= bfq-iosched.o bfq-wf2q.o bfq-cgroup.o
+ obj-$(CONFIG_IOSCHED_BFQ)	+= bfq.o
+ 
+diff --git a/block/Kconfig.iosched b/block/Kconfig.iosched
+--- a/block/Kconfig.iosched
++++ b/block/Kconfig.iosched
+@@ -15,6 +15,8 @@
+ 	  multiqueue and other fast devices. Given target latencies for reads and
+ 	  synchronous writes, it will self-tune queue depths to achieve that
+ 	  goal.
++
++source "block/sakura/Kconfig"
+ 
+ config IOSCHED_BFQ
+ 	tristate "BFQ I/O scheduler"
+diff --git a/block/elevator.c b/block/elevator.c
+index ba072d8f6..5dcb3423b 100644
+--- a/block/elevator.c
++++ b/block/elevator.c
+@@ -564,8 +564,8 @@ static inline bool elv_support_iosched(struct request_queue *q)
+ }
+ 
+ /*
+- * For single queue devices, default to using mq-deadline. If we have multiple
+- * queues or mq-deadline is not available, default to "none".
++ * Only single queues and queues with shared tags get a default scheduler.
++ * Prefer Sakura when configured, keeping mq-deadline for zoned devices.
+  */
+ static struct elevator_type *elevator_get_default(struct request_queue *q)
+ {
+@@ -576,6 +576,14 @@ static struct elevator_type *elevator_get_default(struct request_queue *q)
+ 	    !blk_mq_is_shared_tags(q->tag_set->flags))
+ 		return NULL;
+ 
++#ifdef CONFIG_MQ_IOSCHED_SAKURA_DEFAULT
++	if (!blk_queue_is_zoned(q)) {
++		struct elevator_type *e = elevator_find_get(q, "sakura");
++
++		if (e)
++			return e;
++	}
++#endif
+ 	return elevator_find_get(q, "mq-deadline");
+ }
+ 

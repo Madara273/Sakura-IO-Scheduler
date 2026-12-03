@@ -1,0 +1,56 @@
+Subject: [PATCH] block: integrate SakuraIO with 6.12
+
+Copy block/sakura from this repository into the kernel tree first.
+Preserve existing scheduler eligibility checks and the zoned-device fallback.
+
+diff --git a/block/Makefile b/block/Makefile
+--- a/block/Makefile
++++ b/block/Makefile
+@@ -23,6 +23,7 @@
+ obj-$(CONFIG_BLK_CGROUP_IOCOST)	+= blk-iocost.o
+ obj-$(CONFIG_MQ_IOSCHED_DEADLINE)	+= mq-deadline.o
+ obj-$(CONFIG_MQ_IOSCHED_KYBER)	+= kyber-iosched.o
++obj-$(CONFIG_MQ_IOSCHED_SAKURA)	+= sakura/
+ bfq-y				:= bfq-iosched.o bfq-wf2q.o bfq-cgroup.o
+ obj-$(CONFIG_IOSCHED_BFQ)	+= bfq.o
+ 
+diff --git a/block/Kconfig.iosched b/block/Kconfig.iosched
+--- a/block/Kconfig.iosched
++++ b/block/Kconfig.iosched
+@@ -15,6 +15,8 @@
+ 	  multiqueue and other fast devices. Given target latencies for reads and
+ 	  synchronous writes, it will self-tune queue depths to achieve that
+ 	  goal.
++
++source "block/sakura/Kconfig"
+ 
+ config IOSCHED_BFQ
+ 	tristate "BFQ I/O scheduler"
+diff --git a/block/elevator.c b/block/elevator.c
+--- a/block/elevator.c
++++ b/block/elevator.c
+@@ -561,12 +561,24 @@
+  */
+ static struct elevator_type *elevator_get_default(struct request_queue *q)
+ {
++#ifdef CONFIG_MQ_IOSCHED_SAKURA_DEFAULT
++	struct elevator_type *e;
++#endif
++
+ 	if (q->tag_set->flags & BLK_MQ_F_NO_SCHED_BY_DEFAULT)
+ 		return NULL;
+ 
+ 	if (q->nr_hw_queues != 1 &&
+ 	    !blk_mq_is_shared_tags(q->tag_set->flags))
+ 		return NULL;
++
++#ifdef CONFIG_MQ_IOSCHED_SAKURA_DEFAULT
++	if (!blk_queue_is_zoned(q)) {
++		e = elevator_find_get("sakura");
++		if (e)
++			return e;
++	}
++#endif
+ 
+ 	return elevator_find_get("mq-deadline");
+ }
